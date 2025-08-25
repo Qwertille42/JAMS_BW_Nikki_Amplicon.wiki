@@ -78,15 +78,30 @@ JAMSAmplicon -p GGU_Aug122025_Euks_V4_SeqMethTesting -t /g/vangestel/Nikki/Colla
 ```
 
 
-We expect the following to be outputted: 
+We expect all of the following to be outputted in the project folder of your choice: 
 
-| ![](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/JAMS_Ampliconoutputs.pdf)|
+1. Slurm output which containing the entire summary of the running of JAMSAmplicon. This gives us what ran, how long it took, and more information. For debugging, send me this file please!
+
+2. Cutadapt outputs: Three folders; 2 intermediate folders (filtN & filteredreads) and the folder containing primer and adapter free reads (cutadapt) are created. The amount of primers and exactly what has been trimmed and found by cutadapt is outputted per sample into a log file (summary_$Sample.log)
+
+3. DADA2 Read Quality Plots one called [$Project_Dada2_Read_Quality_Plots](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_Dada2_Read_Quality_Plots.pdf) show both the read quality over the length of the read and the second [$Project_Dada2_Error_Rate_Plots](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_Dada2_Error_Rate_Plots.pdf)
+ shows the error rates of your sequencing run and how different this is from the expected reference set.
+
+4. An [Excel](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_Reads_Statistics.xlsx) that keeps track of the read counts while the samples are being processed by JAMSAmplicon
+
+5. If the *-d* option was used, two excel sheets will be produced. The [first](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTestingASVs_allASVs_ordered.xlsx) will give us all of the info of our community at the ASV level and the [second]
+(https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_familylvl_all_Fams.xlsx) family level.
+
+6. an .RData session that contains all of the information needed for further exploration. 
+
+
+
 
 
 ### Formatting
 Your metadata *-t* should look something like the following where there is one column called Sample which corresponds to everything before _R1.fastq or _R2.fastq. For example, the first sample would then be: Unknown_CE266-002M0001. Add as much information about your samples as possible but **do NOT** add spaces to your metadata sheet.
 
-| ![](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/metadata_example.png)|
+![](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/metadata_example.png)
 
 
 Your JAMSAmplicon raw reads **NEED** to be in named $SAMPLE_R1.fastq or $SAMPLE_R2.fastq in your data folder. 
@@ -107,16 +122,16 @@ JAMSAmplicon -p $My_Project -t $PATH/TO/MY/Metadata.tsv -y $PATH/TO/MY/SEQUENCES
 
 ## Further exploration with JAMS functions
 
-There are several plotting functions already included with JAMS such as ordination plots, heatmaps, and more. Here is one example of 
+There are several plotting functions already included with JAMS such as ordination plots, heatmaps, and more. Why reinvent the wheel to explore the dataset with plotting, when all this was already thought of for you :D 
+
+
+
 ```bash
 module load R-bundle-CRAN/2024.11-foss-2024a
 R
 ```
 
 ```R
-###18Sv4
-
+#####Then in R simply load the JAMS library and let the exploration begin
 library("JAMS")
-
-
 ```
