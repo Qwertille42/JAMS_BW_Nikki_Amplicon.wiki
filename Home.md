@@ -89,8 +89,7 @@ We expect all of the following to be outputted in the project folder of your cho
 
 4. An [Excel](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_Reads_Statistics.xlsx) that keeps track of the read counts while the samples are being processed by JAMSAmplicon
 
-5. If the *-d* option was used, two excel sheets will be produced. The [first](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTestingASVs_allASVs_ordered.xlsx) will give us all of the info of our community at the ASV level and the [second]
-(https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_familylvl_all_Fams.xlsx) family level.
+5. If the *-d* option was used, two excel sheets will be produced. The [first](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTestingASVs_allASVs_ordered.xlsx) will give us all of the info of our community at the ASV level and the [second](https://github.com/Qwertille42/JAMS_BW_Nikki_Amplicon/wiki/wikimedia/GGU_Aug122025_Euks_V4_SeqMethTesting_familylvl_all_Fams.xlsx) family level.
 
 6. an .RData session that contains all of the information needed for further exploration. 
 
